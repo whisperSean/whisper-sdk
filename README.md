@@ -92,6 +92,44 @@ Whisper 是一个**面向独立开发者和软件团队**的网络验证与授�
                                      └───────────┘      └───────────┘
 ```
 
+## 产品截图
+
+Whisper 是一套已投入生产的完整平台，包含**桌面管理端**、**Web 管理后台**和**加壳保护器**三大组件。以下为真实运行界面。
+
+### 桌面管理端（Tauri 2 + Vue 3）
+
+原生桌面应用，安装包 ~8 MB，卡密全生命周期可视化管理。
+
+| 数据面板 | 卡密管理 |
+|:---:|:---:|
+| ![数据面板](./assets/screenshots/desktop-dashboard.png) | ![卡密管理](./assets/screenshots/desktop-cards.png) |
+| **实例管理** | **登录** |
+| ![实例管理](./assets/screenshots/desktop-instances.png) | ![登录](./assets/screenshots/desktop-login.png) |
+
+### Web 管理后台（sqladmin + Tabler UI）
+
+浏览器端管理,支持移动端访问,与桌面端数据实时同步。
+
+| 系统概览 | 卡密管理 |
+|:---:|:---:|
+| ![系统概览](./assets/screenshots/web-dashboard.png) | ![卡密管理](./assets/screenshots/web-cards.png) |
+| **实例管理** | **登录（含人机验证）** |
+| ![实例管理](./assets/screenshots/web-instances.png) | ![登录](./assets/screenshots/web-login.png) |
+
+### 加壳保护器（Whisper Packer · .NET + C++ 反射 Stub）
+
+AES-256-GCM 整体加密 + AES-128-CTR 分页解密 + VMProtect 代码变异 + 反调试自保护。
+
+| 加壳配置 | 关于 / 工作流程 |
+|:---:|:---:|
+| ![加壳配置](./assets/screenshots/packer-main.png) | ![关于](./assets/screenshots/packer-about.png) |
+
+### 官网
+
+> 🌐 [commu.fun](https://commu.fun) — 注册即享 7 天全功能免费试用
+
+![官网首页](./assets/screenshots/web-landing.png)
+
 ## 快速开始
 
 ### 1. 注册 & 创建软件实例

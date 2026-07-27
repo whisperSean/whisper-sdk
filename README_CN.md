@@ -107,6 +107,30 @@ Whisper 是一套完整的**网络验证**（网络授权/在线验证）解决�
 | 并发能力 | 万级 QPS (async) | 未公开 | 取决于实现 | 通常低 |
 | 价格 | 订阅制，免费试用 | 年费 | 服务器成本 | 免费但需运维 |
 
+## 产品截图
+
+Whisper 是一套已投入生产的完整平台。桌面端、Web 后台、加壳器三端俱全,以下为真实界面。
+
+### 桌面管理端（Tauri 2 + Vue 3，安装包 ~8MB）
+
+| 数据面板 | 卡密管理 |
+|:---:|:---:|
+| ![数据面板](./assets/screenshots/desktop-dashboard.png) | ![卡密管理](./assets/screenshots/desktop-cards.png) |
+
+### Web 管理后台（sqladmin，支持移动端）
+
+| 系统概览 | 实例管理 |
+|:---:|:---:|
+| ![系统概览](./assets/screenshots/web-dashboard.png) | ![实例管理](./assets/screenshots/web-instances.png) |
+
+### 加壳保护器（AES-256-GCM + VMProtect 反射加载）
+
+| 加壳配置 | 工作流程 |
+|:---:|:---:|
+| ![加壳配置](./assets/screenshots/packer-main.png) | ![关于](./assets/screenshots/packer-about.png) |
+
+> 🌐 完整体验请访问官网 [commu.fun](https://commu.fun) — 7 天全功能免费试用
+
 ## 技术栈
 
 ```
