@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://commu.fun">官网</a> ·
   <a href="https://commu.fun/blog">技术博客</a> ·
-  <a href="https://commu.fun/static/docs/">API 文档</a> ·
+  <a href="https://commu.fun/docs">API 文档</a> ·
   <a href="#快速开始">快速开始</a> ·
   <a href="#为什么选择-whisper">为什么选择 Whisper</a>
 </p>
@@ -453,7 +453,7 @@ SDK 示例代码基于 MIT 协议，自由使用、修改、分发。
 ## 联系我们
 
 - **官网**: [commu.fun](https://commu.fun)
-- **技术文档**: [commu.fun/static/docs/](https://commu.fun/static/docs/)
+- **技术文档**: [commu.fun/docs](https://commu.fun/docs)
 - **技术博客**: [commu.fun/blog](https://commu.fun/blog)
 - **问题反馈**: [GitHub Issues](https://github.com/shendehao/whisper-sdk/issues)
 

@@ -8,7 +8,7 @@
   <a href="https://commu.fun">🌐 官网</a> ·
   <a href="./README.md">English</a> ·
   <a href="https://commu.fun/blog">技术博客</a> ·
-  <a href="https://commu.fun/static/docs/">API 文档</a>
+  <a href="https://commu.fun/docs">API 文档</a>
 </p>
 
 ---
@@ -183,7 +183,7 @@ API 是标准 RESTful JSON，签名算法只需 HMAC-SHA256（所有语言标准
 
 - [Whisper 官网](https://commu.fun) — 注册、管理、文档
 - [技术博客](https://commu.fun/blog) — 深度技术文章
-- [API 接口文档](https://commu.fun/static/docs/) — 完整 API 参考
+- [API 接口文档](https://commu.fun/docs) — 完整 API 参考
 - [GitHub Issues](https://github.com/shendehao/whisper-sdk/issues) — 问题反馈
 
 ## 关键词

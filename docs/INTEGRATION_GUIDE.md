@@ -294,7 +294,7 @@ Content-Type: application/json
 
 ## 下一步
 
-- [查看完整 API 文档](https://commu.fun/static/docs/)
+- [查看完整 API 文档](https://commu.fun/docs)
 - [下载 SDK 示例代码](../)
 - [阅读安全模型详解](./SECURITY_MODEL.md)
 - [访问技术博客](https://commu.fun/blog)
