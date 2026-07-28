@@ -8,8 +8,21 @@
   <a href="https://commu.fun">🌐 官网</a> ·
   <a href="./README.md">English</a> ·
   <a href="https://commu.fun/blog">技术博客</a> ·
-  <a href="https://commu.fun/docs">API 文档</a>
+  <a href="https://commu.fun/docs">API 文档</a> ·
+  <a href="#配套技术文章">配套技术文章</a>
 </p>
+
+---
+
+## 配套技术文章
+
+围绕网络验证 / 卡密授权的三篇实战长文，选型、接入、防破解一条线讲透：
+
+| 主题 | 内容 | 阅读 |
+|------|------|------|
+| **选型对比** | 2026 年网络验证 / 卡密授权系统怎么选？7 个维度 + 横向对比 | [知乎](https://www.zhihu.com/question/350812175/answer/2065424266099799679) |
+| **5 分钟接入** | Python / Lua / C 三语言实操，卡密激活 + 心跳保活完整代码 | [CSDN](https://blog.csdn.net/2401_87712402/article/details/163270239) |
+| **防重放与防破解** | 从 HMAC 签名到加壳的完整防御链路，8 种绕过手法与防线 | [掘金](https://juejin.cn/post/7667150616481267721) |
 
 ---
 
