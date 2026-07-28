@@ -250,8 +250,9 @@ x-signature: hmac_sha256_hex(secret_key, "POST\n/api/v1/activate\n1720000000\na1
 > 📁 [`lua/whisper_sdk.lua`](./lua/whisper_sdk.lua)
 
 **特点：**
-- 零第三方依赖可选（提供 openssl CLI 后备实现）
-- 兼容 Lua 5.1 ~ 5.4 + LuaJIT
+- 纯 Lua 实现 SHA-256 / HMAC-SHA256,加密零外部依赖(无需 openssl CLI 或 luaossl)
+- 模块加载时用标准测试向量自检,算法异常直接报错,不会静默产生错误签名
+- 兼容 Lua 5.1 ~ 5.4 + LuaJIT,可运行在禁用 io.popen 的沙箱环境
 - 适配游戏引擎环境（FiveM / GMod / Roblox 等）
 
 **接口：**

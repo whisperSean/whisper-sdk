@@ -6,7 +6,7 @@ All notable changes to the Whisper SDK will be documented in this file.
 
 ### Added
 - Initial public release
-- Lua SDK with HMAC-SHA256 v2 signing (luasocket + lua-cjson + openssl CLI fallback)
+- Lua SDK with HMAC-SHA256 v2 signing (pure-Lua SHA-256/HMAC, no external crypto dependency; luasocket + lua-cjson for HTTP/JSON)
 - Python SDK with full type annotations (requests)
 - C SDK with libcurl + OpenSSL (Windows MSVC / Linux GCC / macOS Clang)
 - `POST /api/v1/activate` — card activation with HWID binding
