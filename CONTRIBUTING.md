@@ -4,7 +4,7 @@ We welcome contributions! Here's how to get started.
 
 ## Reporting Issues
 
-- Use [GitHub Issues](https://github.com/shendehao/whisper-sdk/issues) for bug reports and feature requests
+- Use [GitHub Issues](https://github.com/whisperSean/whisper-sdk/issues) for bug reports and feature requests
 - Include your SDK language, OS, and a minimal reproduction case
 - For security vulnerabilities, please email us directly instead of opening a public issue
 

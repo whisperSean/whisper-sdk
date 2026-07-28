@@ -130,4 +130,4 @@ SELECT daily_card_limit FROM admin_users WHERE id = :owner_id FOR UPDATE;
 
 ## 漏洞响应
 
-发现安全问题请通过 [GitHub Issues](https://github.com/shendehao/whisper-sdk/issues) 提交（标记为 Security），我们承诺 48 小时内响应。
+发现安全问题请通过 [GitHub Issues](https://github.com/whisperSean/whisper-sdk/issues) 提交（标记为 Security），我们承诺 48 小时内响应。

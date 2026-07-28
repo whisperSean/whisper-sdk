@@ -455,7 +455,7 @@ SDK 示例代码基于 MIT 协议，自由使用、修改、分发。
 - **官网**: [commu.fun](https://commu.fun)
 - **技术文档**: [commu.fun/docs](https://commu.fun/docs)
 - **技术博客**: [commu.fun/blog](https://commu.fun/blog)
-- **问题反馈**: [GitHub Issues](https://github.com/shendehao/whisper-sdk/issues)
+- **问题反馈**: [GitHub Issues](https://github.com/whisperSean/whisper-sdk/issues)
 
 ---
 
