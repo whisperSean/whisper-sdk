@@ -6,23 +6,28 @@
 
 <p align="center">
   <a href="https://commu.fun">🌐 官网</a> ·
-  <a href="./README.md">English</a> ·
+  <a href="https://commu.fun/register">7天免费试用</a> ·
+  <a href="https://commu.fun/software-packer">EXE免源码加壳</a> ·
+  <a href="https://commu.fun/mobile-client">手机端App(APK/IPA)</a> ·
+  <a href="./README.md">完整版指南</a> ·
   <a href="https://commu.fun/blog">技术博客</a> ·
-  <a href="https://commu.fun/docs">API 文档</a> ·
-  <a href="#配套技术文章">配套技术文章</a>
+  <a href="https://commu.fun/docs">API 文档</a>
 </p>
 
 ---
 
-## 配套技术文章
+## 配套技术文章与实战教程
 
-围绕网络验证 / 卡密授权的三篇实战长文，选型、接入、防破解一条线讲透：
+围绕网络验证 / 卡密授权 / 防破解 / 自动封卡上报的实战文章：
 
 | 主题 | 内容 | 阅读 |
 |------|------|------|
 | **选型对比** | 2026 年网络验证 / 卡密授权系统怎么选？7 个维度 + 横向对比 | [知乎](https://www.zhihu.com/question/350812175/answer/2065424266099799679) |
 | **5 分钟接入** | Python / Lua / C 三语言实操，卡密激活 + 心跳保活完整代码 | [CSDN](https://blog.csdn.net/2401_87712402/article/details/163270239) |
 | **防重放与防破解** | 从 HMAC 签名到加壳的完整防御链路，8 种绕过手法与防线 | [掘金](https://juejin.cn/post/7667150616481267721) |
+| **多语言防反编译** | Python / Lua / C++ 接入卡密验证实战与防抓包指南 | [官网博客](https://commu.fun/blog/python-lua-card-verification-sdk) |
+| **EXE 免源码套卡密** | 反射加载 + AES-256-GCM + 检测到调试器自动封卡上报 | [官网专题](https://commu.fun/blog/exe-packer-no-source-card-auth) |
+| **开源自建 vs 云验证** | 成本、防破解、运维代价对比 | [选型指南](https://commu.fun/blog/open-source-vs-cloud-card-system) |
 
 ---
 
@@ -56,13 +61,15 @@ Whisper 是一套完整的**网络验证**（网络授权/在线验证）解决�
 | 防重放 | Timestamp 时间窗(±300s) + Nonce 唯一性 |
 | 防暴力 | IP 频率限制 + 自动黑名单 |
 | 防并发 | 数据库行级锁(FOR UPDATE)防超发 |
-| 防破解 | AES-256-GCM 加壳 + VMProtect 代码变异 |
-| 防调试 | 进程 DACL + 硬件断点自修 + API hook 检测 |
+| 防破解 | AES-256-GCM 反射加载 + 无源码 EXE 套卡密 |
+| 自动封卡 | 检测到调试器/硬件断点/Dump 自动封卡 + 拉黑真实 IP（600s 幂等防误封） |
+| 防调试 | 进程 DACL 自保护 + 句柄巡逻 + 硬件断点检测 |
 
 ### 运营管理
 
-- **多租户架构** — 主账号 → 子代理 → 终端用户三级体系
-- **双管理端** — Web 后台 + 桌面客户端，PC/移动均可管理
+- **多租户架构** — 主账号 → 子代理 → 终端用户三级体系（按实例与卡密面值细粒度授权）
+- **四端管理** — Web 控制台 + Windows 桌面端 + 原生 Android APK & iOS IPA（[WhisperAdmin](https://commu.fun/mobile-client)），支持云更新推送与安全中心二次确认解封
+- **高性价比订阅** — 注册享 **7 天全功能免费试用**，月卡 ¥12 / 季卡 ¥32（不限卡密与实例数）
 - **销售统计** — 生成量/激活量/封禁量，按日期/类型/代理维度
 - **实时日志** — 全操作审计，异常行为可追溯
 - **公告推送** — 向终端用户下发通知

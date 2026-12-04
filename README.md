@@ -6,24 +6,28 @@
 
 <p align="center">
   <a href="https://commu.fun">官网</a> ·
-  <a href="https://commu.fun/blog">技术博客</a> ·
+  <a href="https://commu.fun/register">7天免费试用</a> ·
   <a href="https://commu.fun/docs">API 文档</a> ·
-  <a href="#快速开始">快速开始</a> ·
-  <a href="#为什么选择-whisper">为什么选择 Whisper</a> ·
-  <a href="#配套技术文章">配套技术文章</a>
+  <a href="https://commu.fun/software-packer">EXE免源码加壳器</a> ·
+  <a href="https://commu.fun/mobile-client">手机管理端(APK/IPA)</a> ·
+  <a href="https://commu.fun/blog">技术博客</a> ·
+  <a href="#快速开始">快速开始</a>
 </p>
 
 ---
 
-## 配套技术文章
+## 配套技术文章与实战教程
 
-围绕网络验证 / 卡密授权的三篇实战长文，选型、接入、防破解一条线讲透：
+围绕 **网络验证 / 卡密授权 / 软件防破解 / 自动封卡上报** 的实战文章（选型、接入、无源码加壳、防抓包一条线讲透）：
 
 | 主题 | 内容 | 阅读 |
 |------|------|------|
-| **选型对比** | 2026 年网络验证 / 卡密授权系统怎么选？7 个维度 + 横向对比 | [知乎](https://www.zhihu.com/question/350812175/answer/2065424266099799679) |
+| **选型对比** | 网络验证 / 卡密授权系统怎么选？7 个维度 + 横向对比 | [知乎](https://www.zhihu.com/question/350812175/answer/2065424266099799679) |
 | **5 分钟接入** | Python / Lua / C 三语言实操，卡密激活 + 心跳保活完整代码 | [CSDN](https://blog.csdn.net/2401_87712402/article/details/163270239) |
 | **防重放与防破解** | 从 HMAC 签名到加壳的完整防御链路，8 种绕过手法与防线 | [掘金](https://juejin.cn/post/7667150616481267721) |
+| **Python/Lua/C++ 接入与防反编译** | 防 PyInstaller 反编译、心跳保活与一机一码实战 | [官网博客](https://commu.fun/blog/python-lua-card-verification-sdk) |
+| **EXE 免源码一键加卡密与反调试** | 不改源代码直接注入卡密弹窗 + 反射加载 + AES-GCM 防破解 | [官网专题](https://commu.fun/blog/exe-packer-no-source-card-auth) |
+| **开源自建 vs 在线云验证平台** | 成本、防抓包安全、运维代价全维度客观对比 | [选型指南](https://commu.fun/blog/open-source-vs-cloud-card-system) |
 
 ---
 
@@ -49,23 +53,23 @@ Whisper 是一个**面向独立开发者和软件团队**的网络验证与授�
 | **设备绑定** | HWID 硬件指纹 + 可配置解绑次数 | 需自行实现 | 基础或无 |
 | **卡密类型** | 小时卡/天卡/永久卡，灵活配置 | 需自定义 | 通常只有天卡 |
 | **多租户/代理** | 主账号→子代理→终端，权限隔离 | 不支持 | 不支持 |
-| **管理后台** | Web + 桌面端双管理端 | 需自建 | 简陋或无 |
-| **反破解** | AES-256-GCM 加壳 + VMProtect + 反调试 | 无 | 无 |
+| **管理后台** | Web + Windows桌面端 + Android/iOS 原生App 四端互通 | 需自建 | 简陋或无 |
+| **反破解与加壳** | AES-256-GCM 反射加载 + 无源码一键套卡密 + 反调试 | 无 | 无 |
+| **自动封卡上报** | 检测到调试器/硬件断点/内存Dump 自动封卡+拉黑真实IP | 需手写且易误封 | 无 |
 | **云端分发** | 自动版本管理 + 强制/可选更新 | 需自建 CDN | 无 |
-| **订阅计费** | 内置订阅体系，按需付费 | 无 | 无 |
-| **黑名单** | IP + HWID + 设备指纹 三维封禁 | 通常只有 IP | IP 或无 |
+| **订阅计费** | 7天全功能免费试用，月卡 ¥12 / 季卡 ¥32（不限卡密数） | 无 | 无 |
+| **黑名单与解封** | IP + HWID + 全局设备指纹三维封禁，支持二次确认精准解封 | 通常只有 IP | IP 或无 |
 | **并发能力** | 异步 FastAPI + PostgreSQL，万级 QPS | 取决于实现 | 通常低 |
 | **SDK 支持** | Lua / Python / C 官方模板 | 无 | 单语言 |
 
 ### 核心优势
 
-**安全性**
+**安全性与端云联动自动封卡**
 - HMAC-SHA256 v2 请求签名（method + path + timestamp + nonce + body_hash 五要素）
 - Nonce 防重放 + ±300 秒时间窗口
 - 卡密激活时 `SELECT ... FOR UPDATE` 行级锁，杜绝并发超发
-- IP/HWID/设备指纹三维黑名单
-- 加壳器：AES-256-GCM 整体加密 + AES-128-CTR 分页解密 + VMProtect 代码变异
-- 反调试：进程 DACL 自保护 + 硬件断点自修 + API hook 检测
+- **端侧安全事件自动封卡上报**：当客户端/加壳 Stub 检测到调试器附加（`debugger_attached`）、硬件断点 `Dr0-Dr3`（`hardware_breakpoint`）、`0xCC` 软件断点（`int3_scan`）、内存 Dump（`dump_detected`）或代码篡改（`code_patched` / `vm_tamper`）时自动加密上报；服务端仅对 `critical` / `high` 高危事件自动执行 **封停涉事卡密 (`banned`) + 拉黑最右端真实 IP**，未知低危事件仅审计不误封，并内置 **600 秒幂等防刷窗口**与日志卡密脱敏。
+- **Whisper Packer（免源码 EXE 加壳）**：`AES-256-GCM` 整体加密 + `AES-128-CTR` 分页解密 + 反射加载（内存执行不落地明文），配合 `DACL` 进程自保护拒绝外部 `VM_READ` / `VM_WRITE` 与句柄巡逻；即使不改原有代码也能直接注入原生卡密验证弹窗。
 
 **灵活性**
 - 卡密类型：小时卡（精确到小时）、天卡、永久卡
@@ -74,12 +78,11 @@ Whisper 是一个**面向独立开发者和软件团队**的网络验证与授�
 - 代理体系：子代理可独立发卡/管理，主账号统一看板
 - 每日发卡上限：按主账号聚合，防止代理恶意超发
 
-**易用性**
-- RESTful API，JSON 交互，任何语言 5 分钟接入
+**易用性与四端协同**
+- RESTful API，JSON 交互，任何语言 5 分钟接入；成品 EXE 也可直接用 [Whisper Packer](https://commu.fun/packer-download) 无源码套卡密弹窗
 - 官方提供 Lua / Python / C 三套 SDK 模板
-- 桌面端管理工具（Windows/Mac），可视化操作
-- Web 管理后台，支持移动端访问
-- 详细的错误码体系，排查问题不用猜
+- **Windows 桌面客户端**（Whisper Desktop，Tauri 2 + Vue 3）+ **原生移动端 App**（[WhisperAdmin](https://commu.fun/mobile-client)：Kotlin Android APK & SwiftUI iOS IPA）+ **Web 后台**，四端实时同步
+- 手机随时随地生成卡密、切换维护模式、查看 24 小时安全态势并二次确认解封 IP/卡密/自动封禁
 
 **可运营**
 - 销售统计：按日期/卡类型/子代理维度看生成量/激活量/封禁量
@@ -410,8 +413,11 @@ A: 三重防护：(1) HMAC 签名——没有 secret_key 无法构造合法请�
 ### Q: 支持多少并发？
 A: 后端基于 FastAPI (异步) + PostgreSQL，单实例轻松支撑 5000+ QPS 卡密验证。部署多实例可线性扩展。
 
-### Q: 有免费试用吗？
-A: 注册即享 7 天免费试用，含全部功能。试用期间不限激活次数。
+### Q: 怎么给没有源码的 EXE 软件加上卡密验证和防破解？
+A: 直接使用订阅附带的 **[Whisper Packer 加壳器](https://commu.fun/software-packer)** 即可，无需改动一行源码。加壳后会自动为 EXE 注入原生「授权验证」卡密弹窗，底层叠加 `AES-256-GCM` + 反射加载（内存运行不落地明文）+ `DACL` 反附加自保护，并在检测到调试器或内存 Dump 时联动服务端自动封卡。
+
+### Q: 有免费试用和定价吗？
+A: 新用户注册即享 **7 天全功能免费试用**（不限卡密、不限软件数量，含桌面端/手机端/加壳器）。试用结束后按需订阅：**月卡 ¥12 / 季卡 ¥32**（折合约 ¥0.35/天），支持微信/支付宝/兑换码续费。
 
 ## 适用场景详解
 
